@@ -2,509 +2,620 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sorry Anam Bagwan 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Games: Chess + Snakes & Ladders + Typing Test</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #1a0a14;
-    background-image:
-      radial-gradient(circle at 20% 20%, rgba(255, 107, 157, 0.25), transparent 40%),
-      radial-gradient(circle at 80% 80%, rgba(214, 51, 108, 0.25), transparent 40%),
-      radial-gradient(circle at 50% 50%, rgba(255, 182, 213, 0.12), transparent 60%);
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    overflow: hidden;
-    position: relative;
-    padding: 20px;
+    margin: 0; min-height: 100vh;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff; padding: 14px;
+    display: flex; flex-direction: column; align-items: center;
   }
-
-  /* Animated glowing orbs */
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(60px);
-    opacity: 0.5;
-    animation: drift 12s ease-in-out infinite alternate;
+  h1 { font-size: 21px; margin: 6px 0 14px; text-align: center; }
+  .screen { width: 100%; max-width: 480px; }
+  .hidden { display: none !important; }
+  .menu { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .menu button {
+    padding: 20px; border-radius: 14px; border: none;
+    background: rgba(255,255,255,0.12); color: #fff;
+    font-size: 17px; font-weight: 600; cursor: pointer;
   }
-  .orb1 { width: 300px; height: 300px; background: #ff6b9d; top: -80px; left: -80px; }
-  .orb2 { width: 250px; height: 250px; background: #d6336c; bottom: -60px; right: -60px; animation-delay: 3s; }
-  .orb3 { width: 200px; height: 200px; background: #ffb6d5; top: 40%; left: 60%; animation-delay: 6s; }
-  @keyframes drift {
-    0%   { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(40px, -40px) scale(1.15); }
-  }
-
-  /* Floating hearts */
-  .heart {
-    position: absolute;
-    bottom: -50px;
-    font-size: 22px;
-    animation: floatUp 10s linear infinite;
-    opacity: 0.6;
-    pointer-events: none;
-  }
-  @keyframes floatUp {
-    0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.7; }
-    100% { transform: translateY(-115vh) rotate(360deg) scale(0.6); opacity: 0; }
-  }
-
-  /* Card wrapper with animated gradient border */
-  .card-wrap {
-    position: relative;
-    max-width: 520px;
-    width: 100%;
-    z-index: 2;
-    animation: cardIn 1s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  @keyframes cardIn {
-    0%   { transform: scale(0.6) translateY(60px) rotate(-4deg); opacity: 0; }
-    100% { transform: scale(1) translateY(0) rotate(0); opacity: 1; }
-  }
-
-  .card-wrap::before {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    border-radius: 32px;
-    background: conic-gradient(from 0deg, #ff6b9d, #ffd6e8, #d6336c, #ff9a9e, #ff6b9d);
-    animation: spinBorder 4s linear infinite;
-    z-index: -1;
-    filter: blur(1px);
-  }
-  @keyframes spinBorder {
-    to { transform: rotate(360deg); }
-  }
-
-  .card {
-    background: rgba(28, 12, 22, 0.92);
-    backdrop-filter: blur(18px);
-    border-radius: 30px;
-    padding: 48px 38px 40px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    transform-style: preserve-3d;
-    transition: transform 0.15s ease-out;
-  }
-
-  /* Shine sweep */
-  .card::after {
-    content: "";
-    position: absolute;
-    top: 0; left: -60%;
-    width: 50%; height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.08), transparent);
-    animation: shine 5s ease-in-out infinite;
-    pointer-events: none;
-  }
-  @keyframes shine {
-    0%, 70% { left: -60%; }
-    100%    { left: 130%; }
-  }
-
-  .emoji-top {
-    font-size: 68px;
-    display: block;
-    animation: heartbeat 1.4s ease-in-out infinite;
-    filter: drop-shadow(0 0 18px rgba(255, 107, 157, 0.8));
-  }
-  @keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    14%      { transform: scale(1.18); }
-    28%      { transform: scale(1); }
-    42%      { transform: scale(1.12); }
-    56%      { transform: scale(1); }
-  }
-
-  h1 {
-    font-size: 2.3rem;
-    margin: 14px 0 4px;
-    letter-spacing: 4px;
-    font-weight: 800;
-    background: linear-gradient(90deg, #ff6b9d, #ffd6e8, #d6336c, #ff6b9d);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: gradientShift 3s linear infinite;
-  }
-  @keyframes gradientShift {
-    to { background-position: 200% center; }
-  }
-
-  .name {
-    color: #ffb6d5;
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: 20px;
-    letter-spacing: 0.5px;
-  }
-
-  /* Typing message */
-  .type-line {
-    min-height: 58px;
-    color: #f4e6ec;
-    font-size: 1.05rem;
-    line-height: 1.7;
+  .menu button:active { transform: scale(0.97); }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
     margin-bottom: 10px;
   }
-  .cursor {
-    display: inline-block;
-    width: 2px;
-    height: 1.1em;
-    background: #ff6b9d;
-    vertical-align: middle;
-    animation: blink 0.8s steps(2) infinite;
+  .back {
+    background: #ffcc00; color: #222; border: none;
+    padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer;
   }
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50%      { opacity: 0; }
+  .status { text-align: center; font-size: 15px; min-height: 22px; margin: 8px 0; font-weight: 600; }
+  .btn {
+    padding: 10px 18px; border-radius: 8px; border: none;
+    background: #ffcc00; color: #222; font-weight: bold;
+    font-size: 15px; cursor: pointer; margin: 6px 4px;
   }
+  .center { text-align: center; }
 
-  .signature {
-    margin-top: 16px;
-    font-style: italic;
-    color: #ff9ac1;
-    font-size: 1.1rem;
-    font-weight: 700;
+  /* ============ CHESS ============ */
+  #chessBoard {
+    display: grid; grid-template-columns: repeat(8, 1fr);
+    gap: 2px; margin: 10px auto; max-width: 420px;
+    background: #333; padding: 4px; border-radius: 8px;
   }
+  .chess-cell {
+    aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 28px; cursor: pointer; user-select: none;
+    border-radius: 4px;
+  }
+  .chess-cell.light { background: #f0d9b5; }
+  .chess-cell.dark { background: #b58863; }
+  .chess-cell.selected { outline: 3px solid #ffcc00; }
+  .chess-cell.hint { background: #66bb6a !important; }
+  .chess-cell.capture { background: #ef5350 !important; }
+  .chess-cell.white-piece { color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+  .chess-cell.black-piece { color: #000; text-shadow: 0 0 1px #fff; }
 
-  /* Phone box */
-  .phone-box {
-    margin: 22px 0 4px;
-    padding: 16px 18px;
-    background: linear-gradient(135deg, rgba(255, 107, 157, 0.12), rgba(214, 51, 108, 0.12));
-    border: 1.5px dashed rgba(255, 107, 157, 0.6);
-    border-radius: 18px;
-    color: #ffd6e8;
-    font-weight: 700;
-    font-size: 1.2rem;
-    letter-spacing: 2px;
-    animation: pulseBox 2.5s ease-in-out infinite;
+  /* ============ SNAKES & LADDERS ============ */
+  #snlBoard {
+    display: grid; grid-template-columns: repeat(10, 1fr);
+    gap: 2px; margin: 10px auto; max-width: 460px;
+    background: #333; padding: 4px; border-radius: 8px;
   }
-  @keyframes pulseBox {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 157, 0.35); }
-    50%      { box-shadow: 0 0 0 10px rgba(255, 107, 157, 0); }
+  .snl-cell {
+    aspect-ratio: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 9px; font-weight: bold; position: relative;
+    border-radius: 3px;
   }
-  .phone-box span {
-    display: block;
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: #b3567a;
-    margin-bottom: 6px;
-    letter-spacing: 0.5px;
+  .snl-cell.light { background: #e8d4b0; color: #333; }
+  .snl-cell.dark { background: #b58863; color: #fff; }
+  .snl-cell .num { position: absolute; top: 1px; left: 2px; font-size: 7px; opacity: 0.7; }
+  .snl-cell .token1 { color: #ff5252; font-size: 14px; line-height: 1; }
+  .snl-cell .token2 { color: #4dd0e1; font-size: 14px; line-height: 1; }
+  .snl-cell .snake-mark { position: absolute; bottom: 0; right: 1px; font-size: 9px; }
+  .snl-cell .ladder-mark { position: absolute; bottom: 0; right: 1px; font-size: 9px; }
+  .snl-cell .both { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    font-size: 10px; display: flex; gap: 1px; }
+  .dice {
+    width: 72px; height: 72px; border-radius: 12px;
+    background: #fff; color: #222; font-size: 36px; font-weight: bold;
+    display: flex; align-items: center; justify-content: center;
+    margin: 8px auto; border: none; cursor: pointer;
   }
+  .dice:disabled { opacity: 0.5; cursor: not-allowed; }
+  .snl-players { display: flex; justify-content: space-around; margin: 8px 0; font-size: 14px; }
+  .snl-players div b { color: #ffcc00; }
 
-  /* Buttons */
-  .btn-group {
-    margin-top: 26px;
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
+  /* ============ TYPING ============ */
+  #typeText {
+    background: rgba(255,255,255,0.1); padding: 16px;
+    border-radius: 12px; font-size: 18px; line-height: 1.6;
+    font-family: 'Courier New', monospace; letter-spacing: 0.5px;
+    margin: 10px 0; user-select: none;
   }
-
-  button, a.btn {
-    border: none;
-    padding: 13px 26px;
-    border-radius: 50px;
-    font-size: 0.98rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.25s, filter 0.2s;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    position: relative;
-    overflow: hidden;
+  #typeText span.correct { color: #66bb6a; }
+  #typeText span.wrong { color: #ef5350; text-decoration: underline; }
+  #typeText span.current { background: rgba(255,255,255,0.25); border-radius: 3px; }
+  #typeInput {
+    width: 100%; padding: 14px; border-radius: 10px; border: none;
+    font-size: 18px; font-family: 'Courier New', monospace;
+    margin-top: 6px; outline: none;
   }
-  button:hover, a.btn:hover {
-    transform: translateY(-3px) scale(1.04);
-    filter: brightness(1.1);
+  .type-stats {
+    display: flex; justify-content: space-around; margin: 12px 0;
+    font-size: 15px; font-weight: 600;
   }
-  button:active, a.btn:active {
-    transform: translateY(-1px) scale(0.98);
-  }
-
-  .btn-whatsapp {
-    background: linear-gradient(135deg, #25D366, #128C7E);
-    color: #fff;
-    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
-    font-size: 1.05rem;
-    padding: 15px 32px;
-    width: 100%;
-    justify-content: center;
-  }
-
-  .btn-sorry {
-    background: linear-gradient(135deg, #ff6b9d, #d6336c);
-    color: #fff;
-    box-shadow: 0 8px 22px rgba(214, 51, 108, 0.45);
-  }
-
-  .btn-forgive {
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffb6d5;
-    border: 1.5px solid rgba(255, 107, 157, 0.6);
-    backdrop-filter: blur(6px);
-  }
-
-  #thankYou {
-    display: none;
-    margin-top: 22px;
-    color: #7dffb0;
-    font-weight: 700;
-    font-size: 1.15rem;
-    animation: cardIn 0.6s ease;
-  }
-
-  /* Confetti canvas */
-  #confetti {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
-  }
-
-  @media (max-width: 480px) {
-    .card { padding: 38px 24px 32px; }
-    h1 { font-size: 1.9rem; }
-    .emoji-top { font-size: 56px; }
-  }
+  .type-stats div { text-align: center; }
+  .type-stats b { display: block; font-size: 22px; color: #ffcc00; }
 </style>
 </head>
 <body>
 
-<!-- Glowing orbs -->
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
-<div class="orb orb3"></div>
+<h1>🎮 3 Games Pack</h1>
 
-<!-- Floating hearts container -->
-<div id="heartsContainer"></div>
-
-<!-- Confetti canvas -->
-<canvas id="confetti"></canvas>
-
-<div class="card-wrap">
-  <div class="card" id="tiltCard">
-    <span class="emoji-top">🥺💌</span>
-    <h1>SORRY</h1>
-    <div class="name">Dear Anam Bagwan 🌸</div>
-
-    <div class="type-line" id="typeLine"></div>
-
-    <div class="signature">— Arman 💖</div>
-
-    <div class="phone-box">
-      <span>📱 Mera WhatsApp Number — Maaf Karo Please 🙏</span>
-      7588314190
-    </div>
-
-    <div class="btn-group">
-      <a class="btn btn-whatsapp" id="waBtn" href="#" target="_blank" rel="noopener">
-        💬 WhatsApp par Message Karo
-      </a>
-      <button class="btn-sorry" onclick="showSorry()">Sorry Anam 💕</button>
-      <button class="btn-forgive" onclick="showThankYou()">I Forgive You 😊</button>
-    </div>
-
-    <div id="thankYou">Yay! Thank you, Anam! 🥳💖 You're the best!</div>
+<!-- MENU -->
+<div id="menu" class="screen">
+  <div class="menu">
+    <button onclick="openGame('chess')">♟️ Chess</button>
+    <button onclick="openGame('snl')">🐍🪜 Snakes & Ladders</button>
+    <button onclick="openGame('typing')">⌨️ Typing Test</button>
   </div>
 </div>
 
+<!-- CHESS -->
+<div id="chess" class="screen hidden">
+  <div class="topbar">
+    <button class="back" onclick="goMenu()">← Menu</button>
+    <span style="font-weight:bold;">Chess</span>
+  </div>
+  <div id="chessStatus" class="status">White ki turn</div>
+  <div id="chessBoard"></div>
+  <div class="center"><button class="btn" onclick="resetChess()">New Game</button></div>
+</div>
+
+<!-- SNAKES & LADDERS -->
+<div id="snl" class="screen hidden">
+  <div class="topbar">
+    <button class="back" onclick="goMenu()">← Menu</button>
+    <span style="font-weight:bold;">Snakes & Ladders</span>
+  </div>
+  <div class="snl-players">
+    <div>🔴 Player 1: <b id="snlP1">0</b></div>
+    <div>🔵 Player 2: <b id="snlP2">0</b></div>
+  </div>
+  <div id="snlStatus" class="status">Player 1 dice roll karo</div>
+  <div id="snlBoard"></div>
+  <button class="dice" id="snlDiceBtn" onclick="rollSnl()">🎲</button>
+  <div class="center"><button class="btn" onclick="resetSnl()">New Game</button></div>
+</div>
+
+<!-- TYPING -->
+<div id="typing" class="screen hidden">
+  <div class="topbar">
+    <button class="back" onclick="goMenu()">← Menu</button>
+    <span style="font-weight:bold;">Typing Test</span>
+  </div>
+  <div class="type-stats">
+    <div>WPM<b id="wpm">0</b></div>
+    <div>Accuracy<b id="acc">100%</b></div>
+    <div>Time<b id="timer">0s</b></div>
+  </div>
+  <div id="typeText"></div>
+  <input id="typeInput" placeholder="Yahan type karo..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  <div class="center"><button class="btn" onclick="resetTyping()">New Test</button></div>
+</div>
+
 <script>
-  // ===== Floating hearts =====
-  const container = document.getElementById('heartsContainer');
-  const heartEmojis = ['💖', '💗', '💕', '🌸', '💘', '💝', '✨'];
-  for (let i = 0; i < 22; i++) {
-    const h = document.createElement('span');
-    h.className = 'heart';
-    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
-    h.style.left = Math.random() * 100 + 'vw';
-    h.style.animationDuration = (7 + Math.random() * 7) + 's';
-    h.style.animationDelay = (Math.random() * 10) + 's';
-    h.style.fontSize = (14 + Math.random() * 22) + 'px';
-    container.appendChild(h);
-  }
+// ============ NAV ============
+function goMenu() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+  document.getElementById('menu').classList.remove('hidden');
+}
+function openGame(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  if (id === 'chess') resetChess();
+  if (id === 'snl') resetSnl();
+  if (id === 'typing') resetTyping();
+}
 
-  // ===== Typing effect =====
-  const lines = [
-    "I know I made a mistake, and I truly regret it. 💔",
-    "You are one of the most important people in my life.",
-    "Hurting you was never my intention. 🥺",
-    "Please forgive me — I promise to be better. 🙏"
+// ================================================
+// ============ CHESS (FULL RULES) ============
+// ================================================
+const PIECES = {
+  wK:'♔', wQ:'♕', wR:'♖', wB:'♗', wN:'♘', wP:'♙',
+  bK:'♚', bQ:'♛', bR:'♜', bB:'♝', bN:'♞', bP:'♟'
+};
+let chessBoard, chessTurn, chessSelected, chessHints, chessOver;
+
+function resetChess() {
+  chessBoard = [
+    ['bR','bN','bB','bQ','bK','bB','bN','bR'],
+    ['bP','bP','bP','bP','bP','bP','bP','bP'],
+    ['','','','','','','',''],
+    ['','','','','','','',''],
+    ['','','','','','','',''],
+    ['','','','','','','',''],
+    ['wP','wP','wP','wP','wP','wP','wP','wP'],
+    ['wR','wN','wB','wQ','wK','wB','wN','wR']
   ];
-  const typeEl = document.getElementById('typeLine');
-  let li = 0, ci = 0, deleting = false;
+  chessTurn = 'w';
+  chessSelected = null;
+  chessHints = [];
+  chessOver = false;
+  document.getElementById('chessStatus').textContent = "White ki turn";
+  drawChess();
+}
 
-  function typeLoop() {
-    const current = lines[li];
-    if (!deleting) {
-      typeEl.innerHTML = current.slice(0, ci) + '<span class="cursor"></span>';
-      ci++;
-      if (ci > current.length) {
-        deleting = true;
-        setTimeout(typeLoop, 1800);
-        return;
+function drawChess() {
+  const b = document.getElementById('chessBoard');
+  b.innerHTML = '';
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const cell = document.createElement('div');
+      cell.className = 'chess-cell ' + ((r + c) % 2 === 0 ? 'light' : 'dark');
+      const p = chessBoard[r][c];
+      if (p) {
+        cell.textContent = PIECES[p];
+        cell.classList.add(p[0] === 'w' ? 'white-piece' : 'black-piece');
       }
-      setTimeout(typeLoop, 45);
+      if (chessSelected && chessSelected[0] === r && chessSelected[1] === c)
+        cell.classList.add('selected');
+      if (chessHints.some(h => h[0] === r && h[1] === c)) {
+        cell.classList.add(p ? 'capture' : 'hint');
+      }
+      cell.onclick = () => chessClick(r, c);
+      b.appendChild(cell);
+    }
+  }
+}
+
+function chessClick(r, c) {
+  if (chessOver) return;
+  const p = chessBoard[r][c];
+  if (p && p[0] === chessTurn) {
+    chessSelected = [r, c];
+    chessHints = getLegalMoves(r, c);
+    drawChess();
+    return;
+  }
+  if (chessSelected && chessHints.some(h => h[0] === r && h[1] === c)) {
+    chessMove(chessSelected[0], chessSelected[1], r, c);
+  } else {
+    chessSelected = null; chessHints = []; drawChess();
+  }
+}
+
+function chessMove(fr, fc, tr, tc) {
+  const piece = chessBoard[fr][fc];
+  chessBoard[tr][tc] = piece;
+  chessBoard[fr][fc] = '';
+  chessSelected = null; chessHints = [];
+
+  if (piece === 'wP' && tr === 0) chessBoard[tr][tc] = 'wQ';
+  if (piece === 'bP' && tr === 7) chessBoard[tr][tc] = 'bQ';
+
+  chessTurn = chessTurn === 'w' ? 'b' : 'w';
+  drawChess();
+
+  const inCheck = isKingInCheck(chessTurn);
+  const hasMove = anyLegalMove(chessTurn);
+  if (!hasMove) {
+    chessOver = true;
+    if (inCheck) {
+      document.getElementById('chessStatus').textContent =
+        "🏆 " + (chessTurn === 'w' ? 'Black' : 'White') + " jeet gaya (Checkmate)!";
     } else {
-      typeEl.innerHTML = current.slice(0, ci) + '<span class="cursor"></span>';
-      ci--;
-      if (ci < 0) {
-        deleting = false;
-        li = (li + 1) % lines.length;
-        setTimeout(typeLoop, 400);
-        return;
+      document.getElementById('chessStatus').textContent = "🤝 Stalemate - Draw!";
+    }
+    return;
+  }
+  document.getElementById('chessStatus').textContent =
+    (chessTurn === 'w' ? 'White' : 'Black') + " ki turn" + (inCheck ? ' — CHECK!' : '');
+}
+
+function getPseudoMoves(r, c) {
+  const p = chessBoard[r][c];
+  if (!p) return [];
+  const color = p[0];
+  const type = p[1];
+  const moves = [];
+  const add = (rr, cc) => {
+    if (rr < 0 || rr > 7 || cc < 0 || cc > 7) return false;
+    const target = chessBoard[rr][cc];
+    if (target && target[0] === color) return false;
+    moves.push([rr, cc]);
+    return !target;
+  };
+
+  if (type === 'P') {
+    const dir = color === 'w' ? -1 : 1;
+    const startRow = color === 'w' ? 6 : 1;
+    if (r + dir >= 0 && r + dir < 8 && !chessBoard[r + dir][c]) {
+      moves.push([r + dir, c]);
+      if (r === startRow && !chessBoard[r + 2 * dir][c]) moves.push([r + 2 * dir, c]);
+    }
+    for (const dc of [-1, 1]) {
+      const nr = r + dir, nc = c + dc;
+      if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+        const t = chessBoard[nr][nc];
+        if (t && t[0] !== color) moves.push([nr, nc]);
       }
-      setTimeout(typeLoop, 22);
     }
   }
-  typeLoop();
-
-  // ===== 3D tilt on mouse move =====
-  const card = document.getElementById('tiltCard');
-  const wrap = document.querySelector('.card-wrap');
-  wrap.addEventListener('mousemove', (e) => {
-    const r = wrap.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    card.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
-  });
-  wrap.addEventListener('mouseleave', () => {
-    card.style.transform = 'rotateY(0) rotateX(0)';
-  });
-
-  // ===== WhatsApp direct message =====
-  const anamNumber = "917588314190";
-  const message = encodeURIComponent(
-    "Hi Anam Bagwan 🌸,\n\n" +
-    "Main Arman bol raha hoon. Mujhe pata hai maine galti ki hai aur main sach mein sorry hoon. 🥺💔\n\n" +
-    "Tum meri life ke sabse important logon mein se ho, aur tumhe hurt karna mera intention kabhi nahi tha. 🙏\n\n" +
-    "Please maaf kar do — main promise karta hoon ki aage se better rahunga, zyada sununga, aur ye galti dobara nahi karunga. 💖\n\n" +
-    "— Arman\n📱 7588314190"
-  );
-  document.getElementById("waBtn").href =
-    "https://wa.me/" + anamNumber + "?text=" + message;
-
-  // ===== Sorry popup =====
-  function showSorry() {
-    alert(
-      "Anam, main Arman bol raha hoon. 🥺💖\n\n" +
-      "Mujhe sach mein sorry hai — please maaf kar do! 🙏\n\n" +
-      "Mera WhatsApp number: 7588314190\n" +
-      "WhatsApp button dabao aur message kar do please. 📱"
-    );
+  if (type === 'N') {
+    const jumps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+    for (const [dr, dc] of jumps) add(r + dr, c + dc);
   }
-
-  // ===== Forgive + confetti =====
-  function showThankYou() {
-    document.getElementById('thankYou').style.display = 'block';
-    launchConfetti();
-  }
-
-  // ===== Confetti (hearts + sparkles) =====
-  const canvas = document.getElementById('confetti');
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  const colors = ['#ff6b9d', '#d6336c', '#ffd6e8', '#ffb6d5', '#fff', '#7dffb0', '#ffd166'];
-  const shapes = ['heart', 'circle', 'sparkle'];
-
-  function launchConfetti() {
-    for (let i = 0; i < 120; i++) {
-      particles.push({
-        x: canvas.width / 2,
-        y: canvas.height / 2,
-        vx: (Math.random() - 0.5) * 16,
-        vy: (Math.random() - 0.5) * 16 - 4,
-        size: 6 + Math.random() * 10,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        shape: shapes[Math.floor(Math.random() * shapes.length)],
-        rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.3,
-        life: 1
-      });
-    }
-    if (!animating) animateConfetti();
-  }
-
-  let animating = false;
-  function animateConfetti() {
-    animating = true;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    particles.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.25;       // gravity
-      p.vx *= 0.99;
-      p.rot += p.vrot;
-      p.life -= 0.008;
-
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.globalAlpha = Math.max(p.life, 0);
-      ctx.fillStyle = p.color;
-
-      if (p.shape === 'heart') {
-        drawHeart(ctx, p.size);
-      } else if (p.shape === 'circle') {
-        ctx.beginPath();
-        ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        drawSparkle(ctx, p.size);
+  if (type === 'B' || type === 'Q') {
+    for (const [dr, dc] of [[-1,-1],[-1,1],[1,-1],[1,1]]) {
+      let rr = r + dr, cc = c + dc;
+      while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) {
+        if (!add(rr, cc)) break;
+        rr += dr; cc += dc;
       }
-      ctx.restore();
-    });
-
-    particles = particles.filter(p => p.life > 0 && p.y < canvas.height + 50);
-
-    if (particles.length > 0) {
-      requestAnimationFrame(animateConfetti);
-    } else {
-      animating = false;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
   }
-
-  function drawHeart(ctx, s) {
-    ctx.beginPath();
-    ctx.moveTo(0, s / 4);
-    ctx.bezierCurveTo(0, 0, -s / 2, 0, -s / 2, s / 4);
-    ctx.bezierCurveTo(-s / 2, s / 2, 0, s * 0.8, 0, s);
-    ctx.bezierCurveTo(0, s * 0.8, s / 2, s / 2, s / 2, s / 4);
-    ctx.bezierCurveTo(s / 2, 0, 0, 0, 0, s / 4);
-    ctx.fill();
-  }
-
-  function drawSparkle(ctx, s) {
-    ctx.beginPath();
-    for (let i = 0; i < 8; i++) {
-      const r = i % 2 === 0 ? s / 2 : s / 6;
-      const a = (i / 8) * Math.PI * 2;
-      ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  if (type === 'R' || type === 'Q') {
+    for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+      let rr = r + dr, cc = c + dc;
+      while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) {
+        if (!add(rr, cc)) break;
+        rr += dr; cc += dc;
+      }
     }
-    ctx.closePath();
-    ctx.fill();
   }
+  if (type === 'K') {
+    for (let dr = -1; dr <= 1; dr++)
+      for (let dc = -1; dc <= 1; dc++)
+        if (dr || dc) add(r + dr, c + dc);
+  }
+  return moves;
+}
+
+function getLegalMoves(r, c) {
+  const pseudo = getPseudoMoves(r, c);
+  const p = chessBoard[r][c];
+  if (!p) return [];
+  const color = p[0];
+  return pseudo.filter(([tr, tc]) => {
+    const savedT = chessBoard[tr][tc];
+    chessBoard[tr][tc] = p;
+    chessBoard[r][c] = '';
+    const bad = isKingInCheck(color);
+    chessBoard[r][c] = p;
+    chessBoard[tr][tc] = savedT;
+    return !bad;
+  });
+}
+
+function findKing(color) {
+  for (let r = 0; r < 8; r++)
+    for (let c = 0; c < 8; c++)
+      if (chessBoard[r][c] === color + 'K') return [r, c];
+  return null;
+}
+
+function isKingInCheck(color) {
+  const k = findKing(color);
+  if (!k) return false;
+  const opp = color === 'w' ? 'b' : 'w';
+  for (let r = 0; r < 8; r++)
+    for (let c = 0; c < 8; c++) {
+      const p = chessBoard[r][c];
+      if (p && p[0] === opp) {
+        const m = getPseudoMoves(r, c);
+        if (m.some(([rr, cc]) => rr === k[0] && cc === k[1])) return true;
+      }
+    }
+  return false;
+}
+
+function anyLegalMove(color) {
+  for (let r = 0; r < 8; r++)
+    for (let c = 0; c < 8; c++) {
+      const p = chessBoard[r][c];
+      if (p && p[0] === color && getLegalMoves(r, c).length) return true;
+    }
+  return false;
+}
+
+// ================================================
+// ============ SNAKES & LADDERS (100 cells) ============
+// ================================================
+// Ladders: bottom -> top
+const LADDERS = {
+  2: 38, 7: 14, 8: 31, 15: 26, 21: 42, 28: 84,
+  36: 44, 51: 67, 71: 91, 78: 98, 87: 94
+};
+// Snakes: head -> tail
+const SNAKES = {
+  16: 6, 46: 25, 49: 11, 62: 19, 64: 60,
+  74: 53, 89: 68, 92: 88, 95: 75, 99: 80
+};
+
+let snlPos, snlTurn, snlOver, snlDiceRolled;
+
+function resetSnl() {
+  snlPos = { 1: 0, 2: 0 };
+  snlTurn = 1;
+  snlOver = false;
+  snlDiceRolled = false;
+  document.getElementById('snlP1').textContent = '0';
+  document.getElementById('snlP2').textContent = '0';
+  document.getElementById('snlStatus').textContent = "Player 1 dice roll karo";
+  document.getElementById('snlDiceBtn').textContent = '🎲';
+  document.getElementById('snlDiceBtn').disabled = false;
+  drawSnl();
+}
+
+// Cell number for row/col (row 0 = top = 100, row 9 = bottom = 1)
+function cellNumber(r, c) {
+  const rowFromBottom = 9 - r; // 0 = bottom
+  let base = rowFromBottom * 10;
+  // boustrophedon: even rows left->right (1..10), odd rows right->left
+  const num = (rowFromBottom % 2 === 0)
+    ? base + (c + 1)
+    : base + (10 - c);
+  return num;
+}
+
+function drawSnl() {
+  const b = document.getElementById('snlBoard');
+  b.innerHTML = '';
+  for (let r = 0; r < 10; r++) {
+    for (let c = 0; c < 10; c++) {
+      const num = cellNumber(r, c);
+      const cell = document.createElement('div');
+      cell.className = 'snl-cell ' + ((r + c) % 2 === 0 ? 'light' : 'dark');
+      const numEl = document.createElement('span');
+      numEl.className = 'num';
+      numEl.textContent = num;
+      cell.appendChild(numEl);
+
+      // marks
+      if (LADDERS[num]) {
+        const m = document.createElement('span');
+        m.className = 'ladder-mark';
+        m.textContent = '🪜';
+        cell.appendChild(m);
+      }
+      if (SNAKES[num]) {
+        const m = document.createElement('span');
+        m.className = 'snake-mark';
+        m.textContent = '🐍';
+        cell.appendChild(m);
+      }
+
+      // tokens
+      if (snlPos[1] === num) {
+        const t = document.createElement('span');
+        t.className = 'token1';
+        t.textContent = '●';
+        cell.appendChild(t);
+      }
+      if (snlPos[2] === num) {
+        const t = document.createElement('span');
+        t.className = 'token2';
+        t.textContent = '●';
+        cell.appendChild(t);
+      }
+      b.appendChild(cell);
+    }
+  }
+}
+
+function rollSnl() {
+  if (snlOver || snlDiceRolled) return;
+  snlDiceRolled = true;
+  document.getElementById('snlDiceBtn').disabled = true;
+  const dice = Math.floor(Math.random() * 6) + 1;
+  document.getElementById('snlDiceBtn').textContent = dice;
+  const p = snlTurn;
+  let newPos = snlPos[p] + dice;
+  if (newPos > 100) {
+    // exact roll needed to reach 100; else stay
+    document.getElementById('snlStatus').textContent =
+      "Player " + p + " ne " + dice + " roll kiya — 100 se zyada, turn skip";
+    setTimeout(() => endTurn(p, false), 900);
+    return;
+  }
+  snlPos[p] = newPos;
+  drawSnl();
+
+  let msg = "Player " + p + " ne " + dice + " roll kiya → " + newPos;
+  // ladder?
+  if (LADDERS[newPos]) {
+    const top = LADDERS[newPos];
+    setTimeout(() => {
+      snlPos[p] = top;
+      drawSnl();
+      document.getElementById('snlStatus').textContent =
+        "🪜 Ladder! Player " + p + " " + newPos + " → " + top;
+      document.getElementById('snlP1').textContent = snlPos[1];
+      document.getElementById('snlP2').textContent = snlPos[2];
+      setTimeout(() => endTurn(p, true), 900);
+    }, 700);
+    return;
+  }
+  // snake?
+  if (SNAKES[newPos]) {
+    const tail = SNAKES[newPos];
+    setTimeout(() => {
+      snlPos[p] = tail;
+      drawSnl();
+      document.getElementById('snlStatus').textContent =
+        "🐍 Snake! Player " + p + " " + newPos + " → " + tail;
+      document.getElementById('snlP1').textContent = snlPos[1];
+      document.getElementById('snlP2').textContent = snlPos[2];
+      setTimeout(() => endTurn(p, true), 900);
+    }, 700);
+    return;
+  }
+  // win?
+  if (newPos === 100) {
+    snlOver = true;
+    document.getElementById('snlStatus').textContent =
+      "🏆 Player " + p + " jeet gaya!";
+    document.getElementById('snlP1').textContent = snlPos[1];
+    document.getElementById('snlP2').textContent = snlPos[2];
+    return;
+  }
+  document.getElementById('snlStatus').textContent = msg;
+  document.getElementById('snlP1').textContent = snlPos[1];
+  document.getElementById('snlP2').textContent = snlPos[2];
+  setTimeout(() => endTurn(p, true), 900);
+}
+
+function endTurn(p, passed) {
+  if (snlOver) return;
+  snlTurn = snlTurn === 1 ? 2 : 1;
+  snlDiceRolled = false;
+  document.getElementById('snlDiceBtn').disabled = false;
+  document.getElementById('snlDiceBtn').textContent = '🎲';
+  document.getElementById('snlStatus').textContent =
+    "Player " + snlTurn + " dice roll karo";
+}
+
+// ================================================
+// ============ TYPING TEST ============
+// ================================================
+const typingSentences = [
+  "The quick brown fox jumps over the lazy dog.",
+  "Python is a great programming language for beginners.",
+  "Practice makes a man perfect every single day.",
+  "Coding is fun when you build real projects.",
+  "Success comes to those who work hard daily.",
+  "A journey of a thousand miles begins with a single step.",
+  "Knowledge is power and sharing is caring.",
+  "Never give up because great things take time."
+];
+let typeText, typeStart, typeTimerId, typeDone;
+
+function resetTyping() {
+  typeText = typingSentences[Math.floor(Math.random() * typingSentences.length)];
+  typeStart = null;
+  typeDone = false;
+  document.getElementById('typeInput').value = '';
+  document.getElementById('typeInput').disabled = false;
+  document.getElementById('wpm').textContent = '0';
+  document.getElementById('acc').textContent = '100%';
+  document.getElementById('timer').textContent = '0s';
+  if (typeTimerId) clearInterval(typeTimerId);
+  renderTyping();
+  document.getElementById('typeInput').focus();
+}
+
+function renderTyping() {
+  const typed = document.getElementById('typeInput').value;
+  const container = document.getElementById('typeText');
+  container.innerHTML = '';
+  for (let i = 0; i < typeText.length; i++) {
+    const span = document.createElement('span');
+    span.textContent = typeText[i];
+    if (i < typed.length) {
+      if (typed[i] === typeText[i]) span.className = 'correct';
+      else span.className = 'wrong';
+    } else if (i === typed.length) {
+      span.className = 'current';
+    }
+    container.appendChild(span);
+  }
+  const correct = [...typed].filter((ch, i) => ch === typeText[i]).length;
+  const acc = typed.length ? Math.round((correct / typed.length) * 100) : 100;
+  document.getElementById('acc').textContent = acc + '%';
+  if (typed.length === typeText.length) finishTyping();
+}
+
+document.getElementById('typeInput').addEventListener('input', () => {
+  if (typeDone) return;
+  if (!typeStart) {
+    typeStart = Date.now();
+    typeTimerId = setInterval(() => {
+      if (typeDone) return;
+      const sec = Math.floor((Date.now() - typeStart) / 1000);
+      document.getElementById('timer').textContent = sec + 's';
+      const typed = document.getElementById('typeInput').value;
+      const wpm = sec > 0 ? Math.round((typed.length / 5) / (sec / 60)) : 0;
+      document.getElementById('wpm').textContent = wpm;
+    }, 500);
+  }
+  renderTyping();
+});
+
+function finishTyping() {
+  typeDone = true;
+  document.getElementById('typeInput').disabled = true;
+  if (typeTimerId) clearInterval(typeTimerId);
+  const sec = Math.max(1, Math.floor((Date.now() - typeStart) / 1000));
+  const wpm = Math.round((typeText.length / 5) / (sec / 60));
+  document.getElementById('wpm').textContent = wpm;
+  document.getElementById('timer').textContent = sec + 's';
+  document.getElementById('typeInput').placeholder = '✅ Done! New Test dabao';
+}
 </script>
-
 </body>
 </html>
